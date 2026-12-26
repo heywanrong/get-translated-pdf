@@ -26,8 +26,8 @@ if not hasattr(fitz, "VersionBind") or tuple(map(int,fitz.VersionBind.split('.')
     sys.exit("Use PyMuPDF >= 1.24.2 (not the unrelated package named fitz).")
 
 HERE = Path(__file__).resolve().parent
-REF = re.compile(r'^(?:[0-9IVX.]+\s*[|.:)]?\s*)?(?:references(?: cited)?|bibliography|literature cited|works cited|参考文献)\s*[:.]?$', re.I)
-AFTER = re.compile(r'^(?:appendi(?:x|ces)\b|supplement(?:ary|al)? (?:material|information)|supporting information|acknowledg[e]?ments?\s*$|author contributions\s*$|abbreviations\s*$|附录)',re.I)
+REF = re.compile(r'^(?:[0-9IVX.]+\s*[|.:)]?\s*)?(?:references(?: cited)?|bibliography|literature cited|works cited|参考文献|參考文獻|引用文献|참고\s*문헌|références(?: bibliographiques)?|literatur(?:verzeichnis)?|bibliograf[ií]a|referências|referencias(?: bibliográficas)?|библиография|список литературы|المراجع)\s*[:.]?$', re.I)
+AFTER = re.compile(r'^(?:appendi(?:x|ces)\b|supplement(?:ary|al)? (?:material|information)|supporting information|acknowledg[e]?ments?\s*$|author contributions\s*$|abbreviations\s*$|附录|附錄|付録|補足資料|부록|annexes?\b|anhang\b|ap[eéê]ndice|приложение|الملحق)',re.I)
 CITE = re.compile(r'\[\s*\d+(?:\s*[,，–—-]\s*\d+)*\s*\]')
 def load(f):
     return json.loads(f.read_text(encoding="utf-8"))
@@ -99,11 +99,42 @@ def boundary_key(l, height):
     if .09*height<l["cy"]<.91*height or len(l["t"])>160:
         return None
     return (round(l["cy"]/height*100),re.sub(r'\d+','#',l['t']))
-def prepare(src,w):
+def language(value):
+    names = load(HERE / "languages.json")
+    key = value.strip().lower().replace("_", "-")
+    if value.strip() in names:
+        return key
+    for code, labels in names.items():
+        if value.strip() in labels:
+            return code
+    if key in names:
+        return key
+    for code, labels in names.items():
+        if value.strip().casefold() in (s.casefold() for s in labels):
+            return code
+    # Preserve locale/script requests in filenames without counting variants as languages.
+    if key.split("-")[0] in names and re.fullmatch(r"[a-z]{2,3}(?:-[a-z]{4})?(?:-[a-z]{2}|-[0-9]{3})?", key):
+        return key
+    raise ValueError("Unknown target. Run 'paper.py languages' and select a language code.")
+
+def translations(w, m):
+    target = language(m.get("target", "zh"))
+    files = list(w.glob(f"*.{target}.txt"))
+    if target == "zh":
+        files.extend(w.glob("*.zh"))  # v1.0 work directories
+    return sorted(files)
+
+def prepare(src,w,target=None):
+    code = language(target or "zh")
+    name = load(HERE / "languages.json")[code.split("-")[0]][0]
+    filename = f"translation.{code}.txt" if target else "translation.zh"
     src=src.resolve()
     require(src.is_file(),"PDF not found")
     require(not w.exists() or not any(w.iterdir()),"Choose an empty new work directory. Existing jobs can resume with audit/build.")
-    print("ReportLab:", backend())
+    try:
+        print("ReportLab:", backend())
+    except ValueError:
+        print("ReportLab unavailable, using MuPDF layout.")
     doc=fitz.open(src)
     require(doc.is_pdf and not doc.needs_pass and len(doc)>0,"Provide an accessible, unlocked PDF.")
     require(not any(p.rotation for p in doc),"Rotated pages: normalize rotation on a separate working PDF before preparing.")
@@ -147,9 +178,10 @@ def prepare(src,w):
                 refs=False
                 l["margin"]=False
             l["ref"]=refs and not l["margin"]
-    manifest=dict(source=str(src),sha256=digest(src),pages=pages)
+    manifest=dict(source=str(src),sha256=digest(src),pages=pages,target=code)
     save(w/"source.json",manifest)
-    (w/"translation.zh").touch()
+    (w/filename).touch()
+    print(f"Translate directly into {name} ({code}) → {filename}")
     (w/"layout.json").write_text("{}\n",encoding="utf-8")
     print("Work:",w.resolve())
     print("PDF pages:",len(pages)," | all original lines in pages/NNN.txt | compact input in brief.txt")
@@ -284,7 +316,7 @@ def audit(w,m,cfg):
     hit=defaultdict(set)
     warnings=[]
     pending=[]
-    for f in sorted(w.glob("*.zh")):
+    for f in translations(w,m):
         for line_no,row in enumerate(f.read_text(encoding="utf-8").splitlines(),1):
             if not row.strip() or row.lstrip().startswith("#"):
                 continue
@@ -316,7 +348,7 @@ def audit(w,m,cfg):
             pending.append(f"{n} {compact(remaining)}  ({lines[remaining[0]]['t'][:43]}…)")
         if page['notes']:
             warnings.append(f"{n} visually check: "+", ".join(page['notes']))
-    report=dict(pending=pending,warnings=warnings)
+    report=dict(pending=pending,warnings=warnings,target=m.get("target","zh"))
     (w/"audit.txt").write_text("Pending rows\n"+"\n".join(pending)+"\nReview\n"+"\n".join(warnings)+"\n",encoding="utf-8")
     print("Mapped:",sum(map(len,rows.values())),"translated blocks | pending:",len(pending),"pages | review:",len(warnings),"→",w/"audit.txt")
     if pending:
@@ -442,7 +474,30 @@ def build(w,m,cfg,rows,audit_result):
     save(w/"qc.json",{"errors":["Build incomplete"],"pending":[]})
     plan=makeplan(m,cfg,rows)
     save(w/"plan.json",plan)
-    subprocess.run([backend(),"-B",str(HERE/"typeset.py"),str(w/"plan.json"),str(w/"overlay.pdf"),str(w/"places.json")],check=True)
+    target = language(m.get("target", "zh"))
+    # Use shaping and bidi-aware layout for joined, reordered and stacked scripts.
+    shaped = re.compile(r"[\u0590-\u109f\u1780-\u17ff\u1900-\u1cff\ua980-\uaaff\ufb1d-\ufeff\U00011000-\U00011fff]")
+    use_story = any(shaped.search(item["text"]) for page in plan for item in page["items"])
+    if not use_story:
+        try:
+            engine = backend()
+        except ValueError:
+            use_story = True
+        else:
+            process = subprocess.run([engine,"-B",str(HERE/"typeset.py"),str(w/"plan.json"),
+                                      str(w/"overlay.pdf"),str(w/"places.json"),"--target",target],
+                                      capture_output=True, text=True)
+            if process.returncode:
+                if not any(msg in process.stderr for msg in ("missing glyph", "No usable fonts")):
+                    raise ValueError(process.stderr.strip() or "Typeset failed")
+                print(process.stderr.strip(), "Switching to MuPDF layout.")
+                use_story = True
+            elif process.stderr:
+                print(process.stderr,file=sys.stderr,end="")
+    if use_story:
+        import shaping
+        shaping.typeset(plan, target, w)
+        audit_result["warnings"].append("Shaped text: check reading order, ligatures and selection in your PDF reader.")
     src=Path(m["source"])
     doc=fitz.open(src)
     overlay=fitz.open(w/"overlay.pdf")
@@ -482,7 +537,7 @@ def build(w,m,cfg,rows,audit_result):
     report["errors"]+=issues
     report["warnings"]+=audit_result["warnings"]
     report["pending"]=audit_result["pending"]
-    report["inputs"]=fingerprint(w)
+    report["inputs"]=fingerprint(w,m)
     save(w/"qc.json",report)
     print("Preview:",path,"| sheets:",len(report["sheets"]),"in",w/"qc")
     print("Pixel checks:",report["protected"],"| errors:",len(report["errors"]),"| review:",len(report["warnings"]),"→",w/"qc.json")
@@ -490,14 +545,16 @@ def build(w,m,cfg,rows,audit_result):
         print(message)
     if report["errors"]:
         raise SystemExit(2)
-def fingerprint(w):
-    return {p.name:digest(p) for p in [w/"preview.pdf",w/"source.json",w/"layout.json",*sorted(w.glob("*.zh"))]}
+def fingerprint(w,m):
+    return {p.name:digest(p) for p in [w/"preview.pdf",w/"source.json",w/"layout.json",*translations(w,m)]}
 
 def publish(w,m,dest):
     report=load(w/"qc.json")
     require(not (report["pending"] or report["errors"]),"Resolve pending rows and errors, then build again.")
-    require(fingerprint(w)==report["inputs"],"Translation or preview changed; rebuild first.")
-    dst=dest or Path("output/pdf")/(Path(m["source"]).stem+"_中文译版.pdf")
+    require(fingerprint(w,m)==report["inputs"],"Translation or preview changed; rebuild first.")
+    code = language(m.get("target", "zh"))
+    suffix = "_中文译版" if code=="zh" else "_"+code
+    dst=dest or Path("output/pdf")/(Path(m["source"]).stem+suffix+".pdf")
     require(dst.suffix.lower()==".pdf" and not dst.exists() and not dst.is_symlink(),"Choose a new, unused PDF filename.")
     dst.parent.mkdir(parents=True,exist_ok=True)
     with (w/"preview.pdf").open("rb") as a, dst.open("xb") as b:
@@ -507,8 +564,10 @@ def publish(w,m,dest):
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
     sub=cli.add_subparsers(dest="cmd",required=True)
+    sub.add_parser("languages", help="List target codes and names")
     p=sub.add_parser("prepare",help="Extract lines, paragraph prompts and page previews")
     p.add_argument("source",type=Path)
+    p.add_argument("--target", help="Target language code or name, e.g. ja, ko, fr or Spanish")
     p.add_argument("-w","--work",type=Path,required=True)
     for cmd,help_text in [("audit","Check translations and print unhandled lines"),
                           ("build","Build and inspect a preview, even for a partial job"),
@@ -518,9 +577,15 @@ def main():
         if cmd=="publish":
             p.add_argument("-o","--output",type=Path)
     a=cli.parse_args()
+    if a.cmd=="languages":
+        names = load(HERE/"languages.json")
+        print(f"{len(names)} target languages (model and font coverage vary)")
+        for code, (name, native) in sorted(names.items(),key=lambda x:x[1][0]):
+            print(code, name, native, sep="\t")
+        return
     w=a.work
     if a.cmd=="prepare":
-        prepare(a.source,w)
+        prepare(a.source,w,a.target)
     else:
         m,cfg=read_job(w)
         if a.cmd=="publish":

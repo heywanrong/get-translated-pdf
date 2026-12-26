@@ -1,56 +1,62 @@
-<p align="center">
-  <a href="https://heywanrong.github.io/get-translated-pdf/"><img src="assets/logo.svg" width="90" height="90" alt="get-translated-pdf"></a>
-</p>
+<p align="center"><strong>English</strong>&nbsp; · &nbsp;<a href="README.zh-CN.md">简体中文</a>&nbsp; · &nbsp;<a href="README.ja.md">日本語</a>&nbsp; · &nbsp;<a href="README.ko.md">한국어</a></p>
+
+<p align="center"><a href="https://heywanrong.github.io/get-translated-pdf/index.html"><img src="assets/logo.svg" width="88" height="88" alt="get-translated-pdf"></a></p>
 <h1 align="center">get-translated-pdf</h1>
 
-<p align="center">把英文论文译成可搜索的中文 PDF，方便你按原页码对照阅读。</p>
+Translate academic PDFs directly into **160+ languages** with Codex. Keep page numbers, figures and references aligned with the original.
 
-<p align="center">
-  <a href="https://heywanrong.github.io/get-translated-pdf/">项目主页</a>　·　
-  <a href="https://github.com/heywanrong/get-translated-pdf/releases/latest/download/get-translated-pdf.zip"><b>下载技能包</b></a>　·　
-  <a href="#install">安装与使用</a>
-</p>
+[Project page](https://heywanrong.github.io/get-translated-pdf/index.html)  ·  **[Download skill](https://github.com/heywanrong/get-translated-pdf/releases/latest/download/get-translated-pdf.zip)**  ·  [Install & use](#install)
 
-## 同一篇论文，翻译前后
+## One paper, three translations
 
-下图分别截自 Hartjes 等人 2026 年论文的英文原版和用本技能生成的中文译版。两份 PDF 都是 **14 页**，这里对比第 1 页。
+Compare the first page of the same paper in Chinese, Japanese and Korean. Notice how the two-line title fits on one line in translation. The author list stays in place, the abstract fits the original gray box, and the introduction still runs in two columns.
 
-[![左侧为英文原版首页，右侧为中文译版首页。中间的标记依次指向论文标题、灰底摘要和双栏引言。](docs/assets/hartjes-page-1.png)](https://heywanrong.github.io/get-translated-pdf/assets/hartjes-page-1.png)
+### English → Chinese
 
-英文标题占两行，译成中文后缩为一行，作者和单位仍在原位。中间的灰色摘要框保持原来的高度，下方的引言继续分两栏排版。对照阅读时，可以用同一页上的小标题和引文编号定位段落。
+[![Hartjes et al., page 1. English on the left and Chinese on the right. The title, abstract and columns are aligned.](docs/assets/hartjes-page-1.png)](https://heywanrong.github.io/get-translated-pdf/assets/hartjes-page-1.png)
+
+### English → Japanese
+
+[![Hartjes et al., page 1. English on the left and Japanese on the right. The title, abstract and columns are aligned.](docs/assets/hartjes-page-1-ja.png)](https://heywanrong.github.io/get-translated-pdf/assets/hartjes-page-1-ja.png)
+
+### English → Korean
+
+[![Hartjes et al., page 1. English on the left and Korean on the right. The title, abstract and columns are aligned.](docs/assets/hartjes-page-1-ko.png)](https://heywanrong.github.io/get-translated-pdf/assets/hartjes-page-1-ko.png)
 
 > Hartjes MG, Bakkum MJ, Richir MC, van Agtmael MA, Tichelaar J. [Evaluating the Educational Value of Artificial Intelligence in Pharmacotherapy Education](https://doi.org/10.1002/prp2.70266). *Pharmacology Research & Perspectives*, 2026, 14, e70266.<br>
-> © 2026 The Authors. 原文采用 [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) 许可。右侧为非官方中文译版。截图仅用于比较版式，仓库不提供论文全文。
+> © 2026 The Authors. Original article licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). These unofficial first-page translations illustrate the layout. The full article is not included.
 
 <a id="install"></a>
-## 安装与使用
+## Install & use
 
-1. [下载技能包](https://github.com/heywanrong/get-translated-pdf/releases/latest/download/get-translated-pdf.zip) 并解压。把整个 `get-translated-pdf` 文件夹放到 `~/.codex/skills/`。设置过 `CODEX_HOME` 的用户请放到该目录下的 `skills/`。
-2. 在运行技能的 Python 3.9 或更高版本环境中安装依赖。macOS 会自动查找系统中文字体，其他系统请先[指定字体](#fonts)。
+1. Unzip the [skill package](https://github.com/heywanrong/get-translated-pdf/releases/latest/download/get-translated-pdf.zip) and place the entire `get-translated-pdf` folder in `~/.codex/skills/` or `$CODEX_HOME/skills/`.
+2. Install the dependencies in the Python 3.9+ environment used by Codex.
 
    ```bash
    python3 -m pip install 'PyMuPDF>=1.24.2' 'reportlab>=4'
    ```
 
-3. 在 Codex 新会话中附上 PDF 或提供本地文件路径，然后发送
+3. In a new Codex chat, attach a PDF or provide its local path. Name the language you want.
 
    ```text
-   $get-translated-pdf 把这篇论文译成中文，保留原版式和英文参考文献。
+   $get-translated-pdf Translate this paper directly into Japanese. Preserve the layout and leave references in their original language.
    ```
 
-译稿默认保存到工作区的 `output/pdf/`。一次提供多份论文时，每篇都会生成独立的 PDF，原文件不会被覆盖。
+Find one searchable PDF per paper and target language in `output/pdf/`. The source file stays intact. To resume a longer job, keep its working directory.
 
-## 翻译范围与校验
+## How translation works
 
-- **翻译内容**　标题、摘要、关键词、正文、表格文字、图注和有实质内容的附录。作者、单位、出版信息和参考文献默认保留原文。
-- **排版**　脚本提取每页的文字和坐标，Agent 按段落翻译，再由脚本按原版面排入中文。保留工作目录后，长文可以从未完成的段落续译。
-- **检查**　脚本会检查漏译、重复行、数字变化和参考文献区域。扫描页、复杂表格、公式和图内文字仍需对照原稿复核。
+- Your agent translates from the source directly into your chosen language. The scripts extract the text, place the translations on the original pages and check the result. You can request multiple target languages in one chat.
+- The title, abstract, keywords, body, captions, tables and substantive appendices are translated by default. Author names, affiliations, publication details and references stay in the source language.
+- Checks flag missing or duplicate lines, changed numbers and edits inside protected reference areas. Review scans, equations, dense tables and text embedded in figures visually.
 
 <a id="fonts"></a>
-## 环境与隐私
+## Languages, fonts and privacy
 
-可通过环境变量 `PDF_ZH_FONT` 指定允许嵌入、覆盖所需中文字符的 TrueType 字体。使用 `.ttf` 文件路径，或给 `.ttc` 路径加上字体序号，如 `/path/to/font.ttc#0`。CFF 轮廓字体不适用。
+Choose from [160+ target languages](scripts/languages.json) by name or language code. Translation quality depends on the agent and language pair. The gallery shows three reviewed layouts. Other scripts, especially right-to-left text, may need font changes or manual adjustments.
 
-脚本在本机处理 PDF，不调用独立翻译 API。待译内容会进入所选 Agent 的上下文，处理敏感文件前请确认使用权限。
+Set `PDF_FONT` to an embeddable TrueType font that covers the output text, such as a `.ttf` file or `font.ttc#0`. Automatic font selection depends on your system.
 
-[技能说明](SKILL.md) · [版面调整与异常处理](references/layout.md)
+The scripts process files locally and make no translation API calls. Extracted text enters your agent’s context. Check its data settings before using sensitive documents.
+
+[Skill instructions](SKILL.md) · [Layout guide](references/layout.md)

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>get-translated-pdf · 翻译论文，保留原版式</title>
+  <meta name="description" content="用 Codex 将论文 PDF 直接翻译成160 多种语言。 图表留在原位，参考文献保留原文。">
+  <meta name="theme-color" content="#fafbf9">
+  <meta property="og:title" content="get-translated-pdf · 翻译论文，保留原版式">
+  <meta property="og:description" content="用 Codex 将论文 PDF 直接翻译成160 多种语言。 图表留在原位，参考文献保留原文。">
+  <meta property="og:image" content="https://heywanrong.github.io/get-translated-pdf/assets/hartjes-page-1.png">
+  <link rel="canonical" href="https://heywanrong.github.io/get-translated-pdf/zh.html">
+  <link rel="alternate" hreflang="en" href="https://heywanrong.github.io/get-translated-pdf/index.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://heywanrong.github.io/get-translated-pdf/zh.html">
+  <link rel="alternate" hreflang="ja" href="https://heywanrong.github.io/get-translated-pdf/ja.html">
+  <link rel="alternate" hreflang="ko" href="https://heywanrong.github.io/get-translated-pdf/ko.html">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="targets.js" defer></script>
+  <script src="copy.js" defer></script>
+</head>
+<body data-copied="已复制" data-manual="请手动复制">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></symbol>
+  </svg>
+  <header class="wrap">
+    <a class="brand" href="zh.html"><img src="assets/logo.svg" width="43" height="43" alt="">get-translated-pdf</a>
+    <nav class="languages" aria-label="界面语言">
+        <a lang="en" hreflang="en" href="index.html">English</a>
+        <a lang="zh-CN" hreflang="zh-CN" href="zh.html" aria-current="page">简体中文</a>
+        <a lang="ja" hreflang="ja" href="ja.html">日本語</a>
+        <a lang="ko" hreflang="ko" href="ko.html">한국어</a>
+    </nav>
+    <nav aria-label="使用文档">
+      <a class="guide" href="https://github.com/heywanrong/get-translated-pdf/blob/main/README.zh-CN.md">使用文档</a>
+      <a href="https://github.com/heywanrong/get-translated-pdf">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro wrap">
+      <h1>翻译论文，<br><span>保留原版式<svg viewBox="0 0 320 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12Q134 -1 316 7Q320 8 315 10Q142 5 4 15Z"/></svg></span></h1>
+      <p>用 Codex 将论文 PDF 直接翻译成<a href="#target">160 多种语言</a>。 <wbr>图表留在原位，参考文献保留原文。</p>
+      <div class="actions">
+        <a class="primary" href="https://github.com/heywanrong/get-translated-pdf/releases/latest/download/get-translated-pdf.zip"><svg aria-hidden="true"><use href="#download"/></svg>下载技能包</a>
+        <a class="secondary" href="#install">安装与使用<svg aria-hidden="true"><use href="#down"/></svg></a>
+      </div>
+    </section>
+    <section class="wrap showcase" id="comparison" aria-label="论文首页对照">
+      <div class="menu">
+        <h2>论文首页对照</h2>
+        <div class="gallery" role="group" aria-label="查看译文">
+          <button data-img="assets/hartjes-page-1.png" data-alt="Hartjes 等人论文首页。左侧为英文原版，右侧为中文译版，图中标出了标题、摘要和双栏引言的位置。" aria-pressed="true">中文</button>
+          <button data-img="assets/hartjes-page-1-ja.png" data-alt="Hartjes 等人论文首页。左侧为英文原版，右侧为日文译版，图中标出了标题、摘要和双栏引言的位置。" aria-pressed="false">日文</button>
+          <button data-img="assets/hartjes-page-1-ko.png" data-alt="Hartjes 等人论文首页。左侧为英文原版，右侧为韩文译版，图中标出了标题、摘要和双栏引言的位置。" aria-pressed="false">韩文</button>
+        </div>
+        <a class="hint" href="assets/hartjes-page-1.png" target="_blank" rel="noopener">查看大图 <svg aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+      <a class="comparison" href="assets/hartjes-page-1.png" target="_blank" rel="noopener">
+        <img src="assets/hartjes-page-1.png" width="1200" height="799" alt="Hartjes 等人论文首页。左侧为英文原版，右侧为中文译版，图中标出了标题、摘要和双栏引言的位置。">
+      </a>
+      <p id="caption">两行英文标题译成三种语言后都缩为一行，灰底摘要框和双栏引言仍在原位。<br>
+        <a href="https://doi.org/10.1002/prp2.70266">Hartjes et al. (2026) · Pharmacology Research &amp; Perspectives</a>
+        <span>© 2026 The Authors · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></span>
+      </p>
+    </section>
+    <section id="install" class="wrap">
+      <div class="steps">
+        <h2>安装与使用</h2>
+        <p>解压<a href="https://github.com/heywanrong/get-translated-pdf/releases/latest/download/get-translated-pdf.zip">技能包</a>，将整个 <code>get-translated-pdf</code> 文件夹放入 <code>~/.codex/skills/</code>。如果设置了 <code>CODEX_HOME</code>，请放到 <code>$CODEX_HOME/skills/</code>。</p>
+        <p>在 Codex 使用的 Python 3.9 或更高版本环境中安装依赖。</p>
+        <div class="line">
+          <code id="dependencies">python3 -m pip install &#x27;PyMuPDF&gt;=1.24.2&#x27; &#x27;reportlab&gt;=4&#x27;</code>
+          <button class="copy" aria-describedby="dependencies"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">复制</span></button>
+        </div>
+        <p>在 Codex 新会话中附上 PDF 或提供本地文件路径，直接说明目标语言。</p>
+        <label for="target" class="picker" hidden>目标语言 <select id="target" data-default="zh"></select></label>
+        <div class="line">
+          <code id="prompt">$get-translated-pdf 请将这篇论文直接翻译成中文，保留原版式，参考文献维持原文。</code>
+          <button class="copy" aria-describedby="prompt"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">复制</span></button>
+        </div>
+        <p class="note">译文和排版效果取决于模型与字体。请复核复杂版面、扫描页及从右向左书写的文字。 <a href="https://github.com/heywanrong/get-translated-pdf/blob/main/README.zh-CN.md#fonts">字体设置</a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="https://github.com/heywanrong"><img src="assets/logo.svg" width="26" height="26" alt="">@heywanrong</a>
+    <span>非官方译文，仅供排版对照</span>
+  </footer>
+</body>
+</html>

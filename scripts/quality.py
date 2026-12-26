@@ -33,6 +33,29 @@ def _text_check(page, spec, rows, fail, warn):
     missing = Counter(''.join(intended.values())) - Counter(extracted)
     if missing:
         fail('missing searchable characters', ' '.join('U+%04X' % ord(c) for c in list(missing)[:5]))
+    if all(line.get("shaped") for line in rows):
+        # Shaping joins and reorders glyphs. Check their actual ink rectangles,
+        # keeping the logical /ActualText check above independent of glyph order.
+        bounds = page.rect * page.derotation_matrix
+        ink = []
+        for row in rows:
+            area = fitz.Rect(row["box"])
+            key = str(row["id"])
+            if area.is_empty or not (bounds + (-.5,-.5,.5,.5)).contains(area):
+                fail('invalid or clipped text block', key)
+            for other, earlier in ink:
+                joint = area & other
+                if joint.width > 1 and joint.height > 1:
+                    fail('translated blocks overlap', key + '/' + earlier)
+            for keep in spec['keep']:
+                left, _, right, _ = keep['rect']
+                center, half = keep['cy'], .32 * keep['size']
+                joint = area & fitz.Rect(left, center-half, right, center+half)
+                if joint.width > 1 and joint.height > 1:
+                    warn('check block against retained text', key)
+            ink.append((area,key))
+        return
+
     # get_texttrace identifies .notdef even if the ToUnicode map looks correct.
     glyphs = []
     for span in page.get_texttrace():

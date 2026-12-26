@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>get-translated-pdf · 論文を翻訳。レイアウトはそのまま。</title>
+  <meta name="description" content="Codex で論文 PDF を160 以上の言語に直接翻訳。 図表の位置を保ち、参考文献は原文のまま残します。">
+  <meta name="theme-color" content="#fafbf9">
+  <meta property="og:title" content="get-translated-pdf · 論文を翻訳。レイアウトはそのまま。">
+  <meta property="og:description" content="Codex で論文 PDF を160 以上の言語に直接翻訳。 図表の位置を保ち、参考文献は原文のまま残します。">
+  <meta property="og:image" content="https://heywanrong.github.io/get-translated-pdf/assets/hartjes-page-1-ja.png">
+  <link rel="canonical" href="https://heywanrong.github.io/get-translated-pdf/ja.html">
+  <link rel="alternate" hreflang="en" href="https://heywanrong.github.io/get-translated-pdf/index.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://heywanrong.github.io/get-translated-pdf/zh.html">
+  <link rel="alternate" hreflang="ja" href="https://heywanrong.github.io/get-translated-pdf/ja.html">
+  <link rel="alternate" hreflang="ko" href="https://heywanrong.github.io/get-translated-pdf/ko.html">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="targets.js" defer></script>
+  <script src="copy.js" defer></script>
+</head>
+<body data-copied="コピー済み" data-manual="手動でコピー">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></symbol>
+  </svg>
+  <header class="wrap">
+    <a class="brand" href="ja.html"><img src="assets/logo.svg" width="43" height="43" alt="">get-translated-pdf</a>
+    <nav class="languages" aria-label="表示言語">
+        <a lang="en" hreflang="en" href="index.html">English</a>
+        <a lang="zh-CN" hreflang="zh-CN" href="zh.html">简体中文</a>
+        <a lang="ja" hreflang="ja" href="ja.html" aria-current="page">日本語</a>
+        <a lang="ko" hreflang="ko" href="ko.html">한국어</a>
+    </nav>
+    <nav aria-label="使い方">
+      <a class="guide" href="https://github.com/heywanrong/get-translated-pdf/blob/main/README.ja.md">使い方</a>
+      <a href="https://github.com/heywanrong/get-translated-pdf">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro wrap">
+      <h1>論文を翻訳。<br><span>レイアウトはそのまま。<svg viewBox="0 0 320 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12Q134 -1 316 7Q320 8 315 10Q142 5 4 15Z"/></svg></span></h1>
+      <p>Codex で論文 PDF を<a href="#target">160 以上の言語に直接翻訳</a>。 <wbr>図表の位置を保ち、参考文献は原文のまま残します。</p>
+      <div class="actions">
+        <a class="primary" href="https://github.com/heywanrong/get-translated-pdf/releases/latest/download/get-translated-pdf.zip"><svg aria-hidden="true"><use href="#download"/></svg>スキルをダウンロード</a>
+        <a class="secondary" href="#install">インストールと使い方<svg aria-hidden="true"><use href="#down"/></svg></a>
+      </div>
+    </section>
+    <section class="wrap showcase" id="comparison" aria-label="1 ページ目の比較">
+      <div class="menu">
+        <h2>1 ページ目の比較</h2>
+        <div class="gallery" role="group" aria-label="翻訳例">
+          <button data-img="assets/hartjes-page-1.png" data-alt="Hartjes らの論文の 1 ページ目。左が英語原文、右が中国語訳。表題、要旨、2 段組の配置を比較できます。" aria-pressed="false">中国語</button>
+          <button data-img="assets/hartjes-page-1-ja.png" data-alt="Hartjes らの論文の 1 ページ目。左が英語原文、右が日本語訳。表題、要旨、2 段組の配置を比較できます。" aria-pressed="true">日本語</button>
+          <button data-img="assets/hartjes-page-1-ko.png" data-alt="Hartjes らの論文の 1 ページ目。左が英語原文、右が韓国語訳。表題、要旨、2 段組の配置を比較できます。" aria-pressed="false">韓国語</button>
+        </div>
+        <a class="hint" href="assets/hartjes-page-1-ja.png" target="_blank" rel="noopener">拡大表示 <svg aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+      <a class="comparison" href="assets/hartjes-page-1-ja.png" target="_blank" rel="noopener">
+        <img src="assets/hartjes-page-1-ja.png" width="1200" height="799" alt="Hartjes らの論文の 1 ページ目。左が英語原文、右が日本語訳。表題、要旨、2 段組の配置を比較できます。">
+      </a>
+      <p id="caption">3 言語とも表題が 1 行に収まり、要旨の枠と本文の 2 段組は元の位置に残っています。<br>
+        <a href="https://doi.org/10.1002/prp2.70266">Hartjes et al. (2026) · Pharmacology Research &amp; Perspectives</a>
+        <span>© 2026 The Authors · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></span>
+      </p>
+    </section>
+    <section id="install" class="wrap">
+      <div class="steps">
+        <h2>インストールと使い方</h2>
+        <p><a href="https://github.com/heywanrong/get-translated-pdf/releases/latest/download/get-translated-pdf.zip">スキルの ZIP ファイル</a> を展開し、<code>get-translated-pdf</code> フォルダーごと <code>~/.codex/skills/</code> に移動します。<code>CODEX_HOME</code> を設定済みの場合は <code>$CODEX_HOME/skills/</code> に配置します。</p>
+        <p>Codex が使用する Python 3.9 以降の環境に依存パッケージをインストールします。</p>
+        <div class="line">
+          <code id="dependencies">python3 -m pip install &#x27;PyMuPDF&gt;=1.24.2&#x27; &#x27;reportlab&gt;=4&#x27;</code>
+          <button class="copy" aria-describedby="dependencies"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">コピー</span></button>
+        </div>
+        <p>Codex の新しいチャットに PDF を添付するか、ファイルのパスを指定し、翻訳先の言語を伝えます。</p>
+        <label for="target" class="picker" hidden>翻訳先の言語 <select id="target" data-default="ja"></select></label>
+        <div class="line">
+          <code id="prompt">$get-translated-pdf この論文を日本語に直接翻訳してください。レイアウトを維持し、参考文献は原文のまま残してください。</code>
+          <button class="copy" aria-describedby="prompt"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">コピー</span></button>
+        </div>
+        <p class="note">仕上がりはモデルやフォントによって変わります。複雑な組版やスキャン画像、右から左に書く文字は目視で確認してください。 <a href="https://github.com/heywanrong/get-translated-pdf/blob/main/README.ja.md#fonts">フォント設定</a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="https://github.com/heywanrong"><img src="assets/logo.svg" width="26" height="26" alt="">@heywanrong</a>
+    <span>レイアウト比較用の非公式訳</span>
+  </footer>
+</body>
+</html>

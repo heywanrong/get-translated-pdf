@@ -18,26 +18,46 @@ except ImportError:
     sys.exit("typeset: this interpreter needs reportlab (python -m pip install reportlab)")
 
 
-def fonts():
+def fonts(target="zh"):
     """Return the regular, bold, sans and fallback font names registered with ReportLab."""
-    custom = os.environ.get("PDF_ZH_FONT")
+    language = target.split("-")[0]
+    custom = os.environ.get("PDF_FONT") or (os.environ.get("PDF_ZH_FONT") if language == "zh" else None)
+    root = Path("/System/Library/Fonts")
+    if not custom and language == "ja":
+        directory = Path("/System/Library/AssetsV2/com_apple_MobileAsset_Font7")
+        custom = next((str(f) for f in directory.glob("*/AssetData/BIZ_UDMincho-regular.ttf")), None)
+    if not custom and language == "ko" and (root / "Supplemental/AppleMyungjo.ttf").is_file():
+        custom = str(root / "Supplemental/AppleMyungjo.ttf")
     if custom:
         match = re.fullmatch(r"(.+?)(?:#(\d+))?", custom)
         path = Path(match[1]).expanduser()
         if not path.is_file():
-            raise ValueError(f"PDF_ZH_FONT file not found: {path}")
+            raise ValueError(f"PDF_FONT file not found: {path}")
         pdfmetrics.registerFont(TTFont("Custom", str(path), subfontIndex=int(match[2] or 0)))
         return {"regular": "Custom", "bold": "Custom", "sans": "Custom"}, ["Custom"]
 
-    root = Path("/System/Library/Fonts")
     found = []
     errors = []
-    for name, file, index in [
+    cjk = [
         ("Song", "Supplemental/Songti.ttc", 6),
         ("SongBold", "Supplemental/Songti.ttc", 1),
         ("Hei", "STHeiti Medium.ttc", 1),
         ("Symbols", "Supplemental/Arial Unicode.ttf", 0),
-    ]:
+    ]
+    other = [
+        ("Roman", "Supplemental/Times New Roman.ttf", 0),
+        ("RomanBold", "Supplemental/Times New Roman Bold.ttf", 0),
+        ("Sans", "Supplemental/Arial.ttf", 0),
+        ("DejaVu", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 0),
+        ("Win", "C:/Windows/Fonts/arial.ttf", 0),
+    ]
+    if language in ("zh","ja","ko"):
+        candidates = cjk + [("WQY", "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc", 0),
+                            ("WinCJK", {"ja":"C:/Windows/Fonts/meiryo.ttc",
+                                        "ko":"C:/Windows/Fonts/malgun.ttf"}.get(language,"C:/Windows/Fonts/msyh.ttc"), 0)]
+    else:
+        candidates = other + [cjk[-1]]
+    for name, file, index in candidates:
         if (root / file).is_file():
             try:
                 pdfmetrics.registerFont(TTFont(name, str(root / file), subfontIndex=index))
@@ -45,10 +65,11 @@ def fonts():
             except Exception as exc:
                 errors.append(f"{file}: {exc}")
     if not found:
-        raise ValueError("No usable Chinese fonts. Set PDF_ZH_FONT=/path/font.ttf or /path/font.ttc#0. "
+        raise ValueError("No usable fonts. Set PDF_FONT=/path/font.ttf or /path/font.ttc#0. "
                          + " ".join(errors))
+    normal, bold, sans = ("Song","SongBold","Hei") if language in ("zh","ja","ko") else ("Roman","RomanBold","Sans")
     return {k: f if f in found else found[0] for k, f in
-            [("regular", "Song"), ("bold", "SongBold"), ("sans", "Hei")]}, found
+            [("regular",normal),("bold",bold),("sans",sans)]}, found
 
 
 @lru_cache(None)
@@ -56,7 +77,7 @@ def glyph(ch, style):
     for name in [faces[style], *fallbacks]:
         if pdfmetrics.getFont(name).face.charToGlyph.get(ord(ch)):
             return name, pdfmetrics.stringWidth(ch, name, 1)
-    raise ValueError(f"missing glyph {ch!r} (U+{ord(ch):04X}); set PDF_ZH_FONT to a TTF/TTC covering it")
+    raise ValueError(f"missing glyph {ch!r} (U+{ord(ch):04X}); set PDF_FONT to a TTF/TTC covering it")
 
 
 OPEN = "（［《〈〔‘“『「【([{"
@@ -64,7 +85,8 @@ CLOSE = "，。：；？！、）］》〉〕…’”』」】％‰℃.,!?:;)]
 WORD = re.compile(
     r"(?P<ref>\[ *\d+(?: *[,，–—;；\-] *\d+)* *\])"
     r"|(?:图|表|第) *\d+(?:[–.\-]\d+)*(?:[章节步页])?"
-    r"|[<>≤≥=~±+−-]?[A-Za-z0-9α-ωΑ-Ωµ]+(?:[./:+~×<=>–±−‑-][A-Za-z0-9α-ωΑ-Ωµ²³]+)*"
+    r"|[<>≤≥=~±+−-]?[A-Za-z0-9À-ÖØ-öø-ʯµK\u0300-\u058f\u10a0-\u10ff\u1e00-\u1fff]+"
+    r"(?:[./:+~×<=>–±−‑'’-][A-Za-z0-9À-ÖØ-öø-ʯµ²³\u0300-\u058f\u10a0-\u10ff\u1e00-\u1fff]+)*"
     r"(?:%|‰|°C|℃|²|³)?|.", re.S)
 Token = namedtuple("Token", "text style width ref")
 
@@ -209,7 +231,7 @@ def draw_line(canvas, height, o, line, size, top):
         tracking = space if len(t.text) == 1 else 0
         for ch in t.text:
             name, width = glyph(ch, t.style)
-            key = name, rgb, tracking, t.style == "bold" and name != "SongBold"
+            key = name, rgb, tracking, t.style == "bold" and name not in ("SongBold","RomanBold")
             if not runs or key != runs[-1][0]:
                 runs.append((key, x, []))
             runs[-1][2].append(ch)
@@ -230,9 +252,9 @@ def draw_line(canvas, height, o, line, size, top):
             "text": "".join(t.text for t in row), "size": round(size, 4)}
 
 
-def typeset(plan, output, places):
+def typeset(plan, output, places, target="zh"):
     global faces, fallbacks
-    faces, fallbacks = fonts()
+    faces, fallbacks = fonts(target)
     canvas = Canvas(output, pageCompression=1)
     pages = []
     for p, page in enumerate(plan, 1):
@@ -271,11 +293,12 @@ def typeset(plan, output, places):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--target", default="zh")
     parser.add_argument("plan_json")
     parser.add_argument("output_pdf")
     parser.add_argument("places_json")
     args = parser.parse_args()
     try:
-        typeset(json.loads(Path(args.plan_json).read_text(encoding="utf-8")), args.output_pdf, args.places_json)
+        typeset(json.loads(Path(args.plan_json).read_text(encoding="utf-8")), args.output_pdf, args.places_json, args.target)
     except Exception as exc:
         sys.exit(f"typeset: {exc}")

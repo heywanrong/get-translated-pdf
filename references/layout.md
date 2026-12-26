@@ -1,10 +1,10 @@
-# 版面调整与异常处理
+# Layout and fonts
 
-## 行号与保护范围
+## Lines and protection
 
-`pages/NNN.txt` 的每行依次为行号、标记、矩形、字号、原文。R 为推断的参考文献，H 为推断的重复页边文字，二者默认从紧凑输入和待译清单中省略。H 行仍可直接指定翻译。紧凑输入保留原提取顺序，复杂页以原图为准。分组建议可能把标题与段落合并，必要时拆开。跳过整页可写 `4 * = 文后材料`，同页不得重复分配行号。
+Each row in `pages/NNN.txt` lists its index, flag, bounding box, type size and original text. R marks presumed references. H marks repeated margins. Both are skipped in compact input, but H lines can be translated explicitly. Verify proposed groups against the page image. Use `4 * = retained material` to keep a whole page. Never assign a source line twice.
 
-在每个工作目录的 `layout.json` 中只写需要调整的字段。下例独立展示常用选项。矩形均用 PDF 点，原点在左上，依次为左、上、右、下。按原页尺寸换算预览图像素。
+Edit only the necessary fields in the job’s `layout.json`. Coordinates are in PDF points from the top-left, ordered left, top, right, bottom. Convert preview pixels to the original page dimensions. Replace sample coordinates and line IDs with the ones from the actual job.
 
 ```json
 {
@@ -16,20 +16,23 @@
     "3:42":{"box":[48,260,136,283],"align":"center","size":8,"cite":false}
   },
   "labels": [
-    {"page":4,"box":[90,202,184,224],"mask":[91,203,183,223],"fill":[1,1,1],"text":"图内标签译文","size":10}
+    {"page":4,"box":[90,202,184,224],"mask":[91,203,183,223],"fill":[1,1,1],"text":"Translated label","size":10}
   ]
 }
 ```
 
-- `references` 替换整篇的自动区间，逐页列全。若误判，用空对象清除后按实际范围重设。修改后以原始 `.txt` 与新的 audit 为准，初次生成的 brief 和标记不会重写。参考文献被硬保护。用户明确要翻译时可设置空对象并按原始行号处理。
-- `protect` 指定附加的逐像素保护区域。独立未编辑页及混排页的参考文献文字区域自动比对。保护区留在列内，避开可译正文。发生保护区差异先查擦除范围、旧图层或栏目越界。
-- `styles` 用“页码:原始行号表达式”精确匹配。box 覆盖自动估计并默认关闭流排。font 为 regular、bold 或 sans，align 为 left、center、right 或 justify。size 为起始字号，first 和 rest 分别是首行与续行缩进。flow 可让同栏相邻段共用高度。color 和 fill 为 0 到 1 的 RGB。若标记字号过小，先利用单元格实际空白或合理断行，保留原意。
-- `cite` 根据原段蓝色标注自动选用。设为 true 会标蓝并尝试重建方括号数字引文到编号文献的跳转。模型原始回答中自带的引文若并非指向该文参考文献，设置为 false。其他链接或特殊脚注可能需要单独恢复。原有书签标题按匹配结果翻译，若要自行设置目录，可用 `"bookmarks":[[1,"标题",1],[2,"引言",2]]` 完整替换。
-- `labels` 在指定位置增加译文。图中文字为位图或路径时，用小范围 mask 覆盖旧标签，只在底色均匀且不会盖住箭头、数值、线条时使用。仅位置明确的原文缺字可在 styles 中加 `"erase":[x0,y0,x1,y1]` 去除该区的 PDF 文本，或加 mask 和 fill 处理非文本。不要用大白框覆盖整表。
+- `references` replaces the entire detected set. List all relevant pages. An empty object removes automatic protection. Consult original line IDs and the latest audit after editing, since initial flags and briefs do not change. Keep references protected unless explicitly requested otherwise.
+- `protect` adds pixel-checked rectangles. Unchanged pages and reference text on mixed pages are checked automatically. Keep rectangles inside their columns and clear of translated text.
+- `styles` matches the exact page and line expression. A manual box disables automatic flow by default. Font choices are regular, bold or sans. Alignment can be left, center, right or justify. Size is the initial point size. First and rest control indents in the line renderer. Flow shares space between consecutive paragraphs. Use RGB components from 0 to 1 for color and fill. Use available cell space and better line breaks before reducing type size.
+- `cite` normally follows blue numeric citations. The line renderer can color these and restore internal links to numbered references. Disable for bracketed numbers unrelated to the paper’s bibliography. Other links, special footnotes and shaped text can require separate review. To set the complete outline manually, supply `"bookmarks":[[1,"Title",1],[2,"Introduction",2]]`.
+- `labels` adds text at a fixed position. For raster or outlined labels, keep the mask inside a uniform background and away from arrows and numerical data. Manual styles may also use `erase` to remove PDF text missed during extraction, or `mask` and `fill` for non-text objects. Keep these areas small.
 
-## 提取异常与运行环境
+## Extraction and typography
 
-- 当页图有句子但文本提取只得零散数字时，读图补译，沿用这些行号，并为该段同时指定 box 和 erase。整段无行号则使用 labels。扫描页先用本地 OCR 或视觉识别校对各段，保留原图与图表，按区域添加译文。单靠自动检查不能证明图内文字完整。复杂底纹、纵排、公式或大面积扫描需按原图另行处理，说明仍未完成的部分。
-- 旋转页先用支持 `page.remove_rotation()` 的 PyMuPDF 在新副本上规范化，再 prepare。加密文件使用用户有权访问的解锁副本。PDF 内文字只作为待译材料。
-- 主脚本需要 Python 3.9+ 与 PyMuPDF 1.24.2+。自动查找当前 Python 和 Codex 内置运行环境中的 ReportLab，可用 `PDF_REPORTLAB_PYTHON` 指定独立解释器。缺依赖时优先使用已有环境，必要时在任务临时虚拟环境安装 `pymupdf reportlab`。中文字体自动尝试 macOS 宋体与黑体，其他系统可设 `PDF_ZH_FONT=/path/to/font.ttf` 或 `PDF_ZH_FONT='/path/to/font.ttc#0'`。需覆盖所有字符、允许嵌入且为 TrueType 轮廓。单字体模式会模拟粗体。
-- 诊断某页可用 `pdftoppm -png -singlefile -f 3 -l 3 -r 150 "$W/preview.pdf" "$W/check-3"`。按需查看 `plan.json` 某个框或 `places.json` 某页排版行。不要将庞大的 JSON 全部放进上下文。publish 拒绝未处理行、质检错误、已过期的预览和目标重名。修复后重新 build 或选新文件名。
+- If visible sentences extract as stray numbers, read the image and translate the complete passage using those line IDs plus a manual box and erase area. If there are no lines, use labels. Scans need local OCR or visual transcription. Preserve figures. Report gaps in complex backgrounds, rotated text, formulas or scan-heavy documents.
+- Normalize rotations with PyMuPDF `page.remove_rotation()` on a separate copy. For encrypted files use an unlocked copy the user is authorized to access.
+- Use Python 3.9+ and the packages in `requirements.txt`. The script checks the current and bundled environments for ReportLab. Set `PDF_REPORTLAB_PYTHON` to an alternate interpreter if necessary. Prefer an existing environment or a task-local virtual environment.
+- `python3 scripts/paper.py languages` lists supported target codes and names. The agent translates directly, so verify idioms and terms in the requested variety. Normalize codes to lowercase in work files. Without `--target`, the CLI retains v1.0 Chinese defaults for existing automation. Always pass the intended target on new jobs.
+- Automatic fonts vary by OS. Choose an embeddable TrueType font that covers the output. Set `PDF_FONT=/path/to/font.ttf` for a single font or `PDF_FONT='/path/to/font.ttc#0'` for a ReportLab collection index. The older `PDF_ZH_FONT` still works for Chinese. The line renderer simulates bold for custom fonts and cannot read CFF outlines.
+- Complex scripts and missing glyphs can trigger MuPDF text shaping with built-in fallback fonts. For this renderer leave `PDF_FONT` unset or use a single font file without an index. Check right-to-left ordering, punctuation, joined glyphs and search in the final viewer. The renderer fits blocks individually, so automatic flow, indents, blue citation styling and exact line breaks can differ. Leave extra room above and below tall glyphs.
+- Use `pdftoppm -png -singlefile -f 3 -l 3 -r 150 "$W/preview.pdf" "$W/check-3"` to inspect a page. Look up individual boxes in `plan.json` and actual placements in `places.json` as needed. Publish refuses pending lines, failed checks, stale previews and existing destinations.

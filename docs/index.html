@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>get-translated-pdf · 保留原版式的论文翻译</title>
-  <meta name="description" content="为 Codex 安装 get-translated-pdf，将英文论文译成可搜索的中文 PDF。打开三组原文和译文，查看图表、双栏、参考文献及附录的排版效果。">
+  <meta name="description" content="为 Codex 安装 get-translated-pdf，将英文论文译成可搜索的中文 PDF。对照 Hartjes 等人论文的英文与中文首页，查看标题、摘要和双栏正文的排版。">
   <meta name="theme-color" content="#fafbf9">
   <meta property="og:title" content="get-translated-pdf · 论文译成中文，保留原版式">
-  <meta property="og:description" content="一款 Codex 技能。在线对照三组英文原稿与中文译稿，下载技能包即可安装。">
-  <meta property="og:image" content="https://heywanrong.github.io/get-translated-pdf/assets/preview.png">
+  <meta property="og:description" content="一款 Codex 技能。对照 Hartjes 等人论文的英文原版与中文译版首页。">
+  <meta property="og:image" content="https://heywanrong.github.io/get-translated-pdf/assets/hartjes-page-1.png">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
-  <script src="demo.js" defer></script>
+  <script src="copy.js" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -36,32 +36,18 @@
         <a class="secondary" href="#install">安装与使用<svg aria-hidden="true"><use href="#down"/></svg></a>
       </div>
     </section>
-    <section class="wrap showcase" id="examples" aria-label="对照示例">
-      <div class="menu">
-        <div class="choices" role="group" aria-label="选择示例">
-          <button data-id="chart" aria-pressed="true">图表与图注</button>
-          <button data-id="columns" aria-pressed="false">双栏正文</button>
-          <button data-id="appendix" aria-pressed="false">参考文献与附录</button>
+    <section class="wrap showcase" id="comparison" aria-label="论文首页对照">
+      <a class="comparison" href="assets/hartjes-page-1.png" target="_blank" rel="noopener">
+        <div class="menu">
+          <h2>论文首页对照</h2>
+          <span class="hint">查看大图 <svg aria-hidden="true"><use href="#out"/></svg></span>
         </div>
-        <span class="hint">点击样稿打开 PDF <svg aria-hidden="true"><use href="#out"/></svg></span>
-      </div>
-      <div class="compare">
-        <div class="swap" role="group" aria-label="选择语言">
-          <button data-side="en" aria-pressed="false">英文原稿</button>
-          <button data-side="zh" aria-pressed="true">中文译稿</button>
-        </div>
-        <a class="sheet en" data-lang="en" href="examples/chart-en.pdf" target="_blank" rel="noopener">
-          <span>英文原稿 <svg aria-hidden="true"><use href="#out"/></svg></span>
-          <img src="examples/chart-en.png" alt="城市树荫与夏日温度，英文原稿" width="960" height="1120">
-        </a>
-        <span class="arrow" aria-hidden="true"><svg><use href="#down"/></svg></span>
-        <a class="sheet zh visible" data-lang="zh" href="examples/chart-zh.pdf" target="_blank" rel="noopener">
-          <span>中文译稿 <svg aria-hidden="true"><use href="#out"/></svg></span>
-          <img src="examples/chart-zh.png" alt="城市树荫与夏日温度，中文译稿" width="960" height="1120">
-        </a>
-      </div>
-      <p id="caption" aria-live="polite">对照两条温度曲线，查看图例、坐标轴和图注的中文译文。</p>
-      <noscript><a href="https://github.com/heywanrong/get-translated-pdf#examples">查看其余样稿</a></noscript>
+        <img src="assets/hartjes-page-1.png" width="1200" height="799" alt="Hartjes 等人的论文首页。左为英文原版，右为中文译版。两行英文标题译为一行中文，灰底摘要框和双栏引言保持原位。">
+      </a>
+      <p id="caption">英文标题译成中文后由两行缩为一行，作者署名、灰底摘要框和双栏引言仍在原位。<br>
+        <a href="https://doi.org/10.1002/prp2.70266">Hartjes et al. (2026) · Pharmacology Research &amp; Perspectives</a>
+        <span>© 2026 The Authors · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></span>
+      </p>
     </section>
     <section id="install" class="wrap">
       <div class="steps">
@@ -83,7 +69,7 @@
   </main>
   <footer class="wrap">
     <a href="https://github.com/heywanrong"><img src="assets/logo.svg" width="26" height="26" alt="">@heywanrong</a>
-    <span>示例使用模拟数据和虚构引文</span>
+    <span>中文译版仅用于排版对照</span>
   </footer>
 </body>
 </html>

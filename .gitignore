@@ -15,5 +15,3 @@ __pycache__/
 **/places.json
 **/qc.json
 **/audit.txt
-!docs/examples/*.pdf
-!docs/examples/*.zh

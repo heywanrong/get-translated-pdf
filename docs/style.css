@@ -18,10 +18,10 @@ button:hover, a:hover { color: var(--jade) }
 svg { width: 1.18em; height: 1.18em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
 .icons { position: absolute; width: 0; height: 0 }
 .wrap { width: min(1120px, 91%); margin-inline: auto }
-header, nav, .menu, .actions, footer, .choices, .line, .swap { display: flex; align-items: center }
+header, nav, .menu, .actions, footer, .line { display: flex; align-items: center }
 header, footer, .menu, .line { justify-content: space-between }
 header { height: 78px; border-bottom: 1px solid var(--rule) }
-.brand, nav a, .actions a, .hint, .sheet span, .copy, footer a { display: inline-flex; align-items: center; gap: .5em }
+.brand, nav a, .actions a, .hint, .copy, footer a { display: inline-flex; align-items: center; gap: .5em }
 .brand { font: 700 22px/1 "Helvetica Neue", Arial, sans-serif; letter-spacing: -.045em }
 nav { gap: 30px; font-size: 15px; font-weight: 550 }
 nav a { gap: .2em }
@@ -38,29 +38,17 @@ h1 span svg { position: absolute; left: -.01em; bottom: -.021em; width: 104%; he
 .primary:hover { color: white; background: #00584f }
 .secondary { border: 1px solid #c8d5d1; background: white }
 .secondary:hover { background: #f0f6f4 }
-.menu { padding-inline: 3px; gap: 8px }
-.choices { gap: 32px }
-.choices button { color: var(--muted); font-size: 16px; font-weight: 550; padding: 10px 1px 14px; border-bottom: 3px solid transparent }
-.choices button[aria-pressed=true], .choices button:hover { color: var(--jade) }
-.choices button[aria-pressed=true] { border-color: var(--jade); font-weight: 650 }
+.comparison { display: block }
+.menu { padding: 0 2px 14px; gap: 8px }
+.menu h2 { font: 650 17px/1.4 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: 0 }
 .hint, #caption, footer { font-size: 14px; color: var(--muted) }
-.hint { gap: 3px; margin-bottom: 4px }
-.compare {
-  display: grid;
-  grid-template-columns: minmax(0,1fr) clamp(35px,5vw,66px) minmax(0,1fr);
-  background: radial-gradient(#d9e4de .8px, transparent 1px) 0 0/15px 15px, #edf2ee;
-  padding: 23px clamp(25px,3.5vw,50px) clamp(25px,3vw,42px);
-  border-radius: 0 14px 14px 14px;
-  border: 1px solid var(--rule);
-}
-.sheet span { font-size: 14px; font-weight: 620; letter-spacing: .03em; margin-bottom: 11px; gap: .25em }
-.sheet.zh span { color: var(--jade) }
-.sheet img { display: block; width: 100%; height: auto; box-shadow: 0 1px 3px #102e3315, 0 8px 21px -6px #0d252323; transition: box-shadow .25s }
-.sheet:hover img { box-shadow: 0 2px 5px #102e331c, 0 8px 21px -4px #0d252337 }
-.arrow { display: grid; align-content: center; justify-content: center; color: var(--jade); padding-top: 30px }
-.arrow svg { transform: rotate(-90deg); width: 27px; height: 27px; stroke-width: 1.6 }
-#caption { text-align: center; margin: 19px auto 0; line-height: 1.7 }
-.swap { display: none }
+.hint { gap: .2em }
+.comparison:hover .hint { color: var(--jade) }
+.comparison img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--rule) }
+#caption { margin: 18px auto 0; line-height: 1.9; text-align: center; text-wrap: balance }
+#caption span { display: inline-block; margin-left: .65em }
+#caption a { color: var(--jade); text-underline-offset: 3px }
+#caption a:hover { text-decoration: underline }
 #install { margin-block: 54px 65px; border-top: 1px solid var(--rule); padding-top: 54px }
 .steps { width: min(100%,760px); margin-inline: auto }
 h2 { font-size: 36px; letter-spacing: -.02em }
@@ -74,10 +62,6 @@ p code { background: #eaf0ed; padding: 3px 5px; border-radius: 4px }
 footer { border-top: 1px solid var(--rule); padding-block: 25px }
 @media (max-width: 760px) {
   .intro p { max-width: 25em; text-wrap: balance }
-  .hint { display: none }
-  .choices { gap: 23px }
-  .compare { padding: 16px 20px 20px; grid-template-columns: minmax(0,1fr) 28px minmax(0,1fr) }
-  .arrow svg { width: 20px }
 }
 @media (max-width: 620px) {
   header { height: 64px }
@@ -91,15 +75,10 @@ footer { border-top: 1px solid var(--rule); padding-block: 25px }
   .intro p { font-size: 15px; margin: 17px auto 21px; max-width: 24em }
   .actions a { font-size: 14px; height: 44px; padding: 0 16px }
   .actions { gap: 10px }
-  .menu { padding: 0 5px }
-  .choices { width: 100%; justify-content: space-between; gap: 4px }
-  .choices button { font-size: clamp(13px,3.7vw,15px); padding-bottom: 11px }
-  .compare { display: block; padding: 13px 13px 17px; border-radius: 10px }
-  .swap { display: flex; justify-content: center; gap: 2px; margin: 0 auto 14px; width: fit-content; border-radius: 8px; padding: 3px; background: #dde8e4 }
-  .swap button { color: var(--muted); padding: 7px 16px; font-size: 14px; font-weight: 550 }
-  .swap button[aria-pressed=true] { color: var(--jade); background: white; border-radius: 6px; box-shadow: 0 1px 3px #183c3523 }
-  .arrow, .sheet:not(.visible), .sheet span { display: none }
-  .sheet.visible { display: block }
+  .menu { padding: 0 1px 9px }
+  .menu h2 { font-size: 15px }
+  .hint { font-size: 13px }
+  #caption span { display: block; margin-left: 0 }
   #caption { margin-top: 13px; font-size: 13px; text-wrap: balance }
   #install { padding-top: 32px; margin-block: 36px 40px }
   h2 { font-size: 30px }
@@ -112,9 +91,6 @@ footer { border-top: 1px solid var(--rule); padding-block: 25px }
   :root { scroll-behavior: auto }
   * { transition: none !important }
 }
-#examples { scroll-margin-top: 20px }
+#comparison { scroll-margin-top: 20px }
 .note a { white-space: nowrap }
-@media (scripting: none) {
-  .choices, .copy, .swap { display: none }
-  .sheet.en { display: block; margin-bottom: 1em }
-}
+@media (scripting: none) { .copy { display: none } }

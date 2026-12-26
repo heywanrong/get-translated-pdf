@@ -1,79 +1,56 @@
 <p align="center">
-  <a href="https://heywanrong.github.io/get-translated-pdf/"><img src="assets/logo.svg" width="96" height="96" alt="get-translated-pdf logo"></a>
+  <a href="https://heywanrong.github.io/get-translated-pdf/"><img src="assets/logo.svg" width="90" height="90" alt="get-translated-pdf"></a>
 </p>
 <h1 align="center">get-translated-pdf</h1>
 
-<p align="center">
-  把英文论文译成可搜索的中文 PDF，尽量保留原版式、图表和英文参考文献。<br>
-  A Codex skill for translating academic PDFs into Chinese while preserving their layout.
-</p>
-<p align="center">
-  <a href="https://heywanrong.github.io/get-translated-pdf/"><b>在线对照</b></a>　·　
-  <a href="https://github.com/heywanrong/get-translated-pdf/releases/latest/download/get-translated-pdf.zip"><b>下载技能包</b></a>　·　
-  <a href="#install"><b>安装与使用</b></a>
-</p>
+<p align="center">把英文论文译成可搜索的中文 PDF，方便你按原页码对照阅读。</p>
 
 <p align="center">
-  <a href="docs/examples/chart-en.pdf"><img src="docs/examples/chart-en.png" width="48%" alt="英文原稿，夏季两条城市步道的气温曲线"></a>
-  <a href="docs/examples/chart-zh.pdf"><img src="docs/examples/chart-zh.png" width="48%" alt="中文译稿，曲线位置和刻度保持不变"></a>
+  <a href="https://heywanrong.github.io/get-translated-pdf/">项目主页</a>　·　
+  <a href="https://github.com/heywanrong/get-translated-pdf/releases/latest/download/get-translated-pdf.zip"><b>下载技能包</b></a>　·　
+  <a href="#install">安装与使用</a>
 </p>
+
+## 同一篇论文，翻译前后
+
+下图分别截自 Hartjes 等人 2026 年论文的英文原版和用本技能生成的中文译版。两份 PDF 都是 **14 页**，这里对比第 1 页。
+
+[![左侧为英文原版首页，右侧为中文译版首页。中间的标记依次指向论文标题、灰底摘要和双栏引言。](docs/assets/hartjes-page-1.png)](https://heywanrong.github.io/get-translated-pdf/assets/hartjes-page-1.png)
+
+英文标题占两行，译成中文后缩为一行，作者和单位仍在原位。中间的灰色摘要框保持原来的高度，下方的引言继续分两栏排版。对照阅读时，可以用同一页上的小标题和引文编号定位段落。
+
+> Hartjes MG, Bakkum MJ, Richir MC, van Agtmael MA, Tichelaar J. [Evaluating the Educational Value of Artificial Intelligence in Pharmacotherapy Education](https://doi.org/10.1002/prp2.70266). *Pharmacology Research & Perspectives*, 2026, 14, e70266.<br>
+> © 2026 The Authors. 原文采用 [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) 许可。右侧为非官方中文译版。截图仅用于比较版式，仓库不提供论文全文。
 
 <a id="install"></a>
 ## 安装与使用
 
-1. [下载 ZIP](https://github.com/heywanrong/get-translated-pdf/releases/latest/download/get-translated-pdf.zip) 并解压。将整个 `get-translated-pdf` 文件夹放入 `~/.codex/skills/`。如果设置过 `CODEX_HOME`，请使用该目录下的 `skills/`。确保 `get-translated-pdf/SKILL.md` 可直接找到。
-2. 在运行技能的 Python 3.9+ 环境中安装依赖。macOS 会尝试使用系统中文字体。其他系统请先[指定字体](#fonts)。
+1. [下载技能包](https://github.com/heywanrong/get-translated-pdf/releases/latest/download/get-translated-pdf.zip) 并解压。把整个 `get-translated-pdf` 文件夹放到 `~/.codex/skills/`。设置过 `CODEX_HOME` 的用户请放到该目录下的 `skills/`。
+2. 在运行技能的 Python 3.9 或更高版本环境中安装依赖。macOS 会自动查找系统中文字体，其他系统请先[指定字体](#fonts)。
 
    ```bash
    python3 -m pip install 'PyMuPDF>=1.24.2' 'reportlab>=4'
    ```
 
-3. 在 Codex 新会话中附上 PDF 或提供文件路径，然后输入
+3. 在 Codex 新会话中附上 PDF 或提供本地文件路径，然后发送
 
    ```text
-   $get-translated-pdf 把这些论文译成中文，保留原版式和英文参考文献，每篇单独输出。
+   $get-translated-pdf 把这篇论文译成中文，保留原版式和英文参考文献。
    ```
 
-默认输出到工作区的 `output/pdf/`。原件不变，已有的同名文件不会被覆盖。长文可以分段翻译，在同一个工作目录中续做。
+译稿默认保存到工作区的 `output/pdf/`。一次提供多份论文时，每篇都会生成独立的 PDF，原文件不会被覆盖。
 
-<a id="examples"></a>
-## 三组对照样稿
+## 翻译范围与校验
 
-这些单页样稿使用模拟数据和虚构引文，专门用于展示排版。点击 [在线示例](https://heywanrong.github.io/get-translated-pdf/#examples) 切换，也可以直接打开 PDF。
-
-| 样稿 | 对照重点 | 英文 | 中文 | 分段译文 |
-| --- | --- | --- | --- | --- |
-| 城市树荫与夏日温度 | 图例、图注和温度刻度 | [原稿](docs/examples/chart-en.pdf) | [译稿](docs/examples/chart-zh.pdf) | [chart.zh](docs/examples/chart.zh) |
-| 潮汐与海岸声景 | 双栏正文、小标题和波形 | [原稿](docs/examples/columns-en.pdf) | [译稿](docs/examples/columns-zh.pdf) | [columns.zh](docs/examples/columns.zh) |
-| 夜空亮度测量 | 表格、英文参考文献和文后附录 | [原稿](docs/examples/appendix-en.pdf) | [译稿](docs/examples/appendix-zh.pdf) | [appendix.zh](docs/examples/appendix.zh) |
-
-<details>
-<summary>在仓库根目录复现样稿，无需再次翻译</summary>
-
-使用 macOS 或 Linux 终端。将 `chart` 换成 `columns` 或 `appendix` 可切换样稿。
-
-```bash
-demo=chart
-work=$(mktemp -d)
-python3 scripts/paper.py prepare "docs/examples/$demo-en.pdf" -w "$work"
-cp "docs/examples/$demo.zh" "$work/translation.zh"
-python3 scripts/paper.py audit "$work"
-python3 scripts/paper.py build "$work"
-```
-
-确认工作目录中的 `preview.pdf` 和 `qc.json` 后再输出。
-
-```bash
-python3 scripts/paper.py publish "$work" -o "output/pdf/$demo-zh.pdf"
-```
-
-</details>
+- **翻译内容**　标题、摘要、关键词、正文、表格文字、图注和有实质内容的附录。作者、单位、出版信息和参考文献默认保留原文。
+- **排版**　脚本提取每页的文字和坐标，Agent 按段落翻译，再由脚本按原版面排入中文。保留工作目录后，长文可以从未完成的段落续译。
+- **检查**　脚本会检查漏译、重复行、数字变化和参考文献区域。扫描页、复杂表格、公式和图内文字仍需对照原稿复核。
 
 <a id="fonts"></a>
-## 字体与处理范围
+## 环境与隐私
 
-- **字体**　可用环境变量 `PDF_ZH_FONT` 指定允许嵌入、包含所需字符的 TrueType 中文字体，例如 `export PDF_ZH_FONT='/path/to/font.ttc#0'`。也可直接提供 `.ttf` 文件路径。CFF 轮廓字体不适用。
-- **翻译**　Agent 根据提取的段落翻译标题、摘要、正文、表格、图注和实质性附录。脚本在本机提取内容、重新排版和检查，不调用独立翻译 API。论文内容会进入所选 Agent 的上下文，处理敏感文件前请确认使用权限。
-- **校验**　脚本检查遗漏、重复、数字变化和参考文献区域。自动识别可能有误，尤其在扫描页、旋转文字、复杂表格和图内标签上。交付前仍需对照原文检查。
+可通过环境变量 `PDF_ZH_FONT` 指定允许嵌入、覆盖所需中文字符的 TrueType 字体。使用 `.ttf` 文件路径，或给 `.ttc` 路径加上字体序号，如 `/path/to/font.ttc#0`。CFF 轮廓字体不适用。
 
-更多细节见 [技能说明](SKILL.md) 和 [版面调整与异常处理](references/layout.md)。
+脚本在本机处理 PDF，不调用独立翻译 API。待译内容会进入所选 Agent 的上下文，处理敏感文件前请确认使用权限。
+
+[技能说明](SKILL.md) · [版面调整与异常处理](references/layout.md)

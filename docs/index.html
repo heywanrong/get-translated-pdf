@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>get-translated-pdf · 保留原版式的论文翻译</title>
+  <meta name="description" content="为 Codex 安装 get-translated-pdf，将英文论文译成可搜索的中文 PDF。打开三组原文和译文，查看图表、双栏、参考文献及附录的排版效果。">
+  <meta name="theme-color" content="#fafbf9">
+  <meta property="og:title" content="get-translated-pdf · 论文译成中文，保留原版式">
+  <meta property="og:description" content="一款 Codex 技能。在线对照三组英文原稿与中文译稿，下载技能包即可安装。">
+  <meta property="og:image" content="https://heywanrong.github.io/get-translated-pdf/assets/preview.png">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></symbol>
+  </svg>
+  <header class="wrap">
+    <a class="brand" href="./"><img src="assets/logo.svg" width="43" height="43" alt="">get-translated-pdf</a>
+    <nav aria-label="项目链接">
+      <a class="guide" href="https://github.com/heywanrong/get-translated-pdf#readme">使用文档</a>
+      <a href="https://github.com/heywanrong/get-translated-pdf">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro wrap">
+      <h1>论文译成中文，<br><span>保留原版式<svg viewBox="0 0 320 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12Q134 -1 316 7Q320 8 315 10Q142 5 4 15Z" /></svg></span></h1>
+      <p>一款 Codex 技能。生成可搜索的中文 PDF，<wbr>让图表留在原位，参考文献保留原文。</p>
+      <div class="actions">
+        <a class="primary" href="https://github.com/heywanrong/get-translated-pdf/releases/latest/download/get-translated-pdf.zip"><svg aria-hidden="true"><use href="#download"/></svg>下载技能包</a>
+        <a class="secondary" href="#install">安装与使用<svg aria-hidden="true"><use href="#down"/></svg></a>
+      </div>
+    </section>
+    <section class="wrap showcase" id="examples" aria-label="对照示例">
+      <div class="menu">
+        <div class="choices" role="group" aria-label="选择示例">
+          <button data-id="chart" aria-pressed="true">图表与图注</button>
+          <button data-id="columns" aria-pressed="false">双栏正文</button>
+          <button data-id="appendix" aria-pressed="false">参考文献与附录</button>
+        </div>
+        <span class="hint">点击样稿打开 PDF <svg aria-hidden="true"><use href="#out"/></svg></span>
+      </div>
+      <div class="compare">
+        <div class="swap" role="group" aria-label="选择语言">
+          <button data-side="en" aria-pressed="false">英文原稿</button>
+          <button data-side="zh" aria-pressed="true">中文译稿</button>
+        </div>
+        <a class="sheet en" data-lang="en" href="examples/chart-en.pdf" target="_blank" rel="noopener">
+          <span>英文原稿 <svg aria-hidden="true"><use href="#out"/></svg></span>
+          <img src="examples/chart-en.png" alt="城市树荫与夏日温度，英文原稿" width="960" height="1120">
+        </a>
+        <span class="arrow" aria-hidden="true"><svg><use href="#down"/></svg></span>
+        <a class="sheet zh visible" data-lang="zh" href="examples/chart-zh.pdf" target="_blank" rel="noopener">
+          <span>中文译稿 <svg aria-hidden="true"><use href="#out"/></svg></span>
+          <img src="examples/chart-zh.png" alt="城市树荫与夏日温度，中文译稿" width="960" height="1120">
+        </a>
+      </div>
+      <p id="caption" aria-live="polite">对照两条温度曲线，查看图例、坐标轴和图注的中文译文。</p>
+      <noscript><a href="https://github.com/heywanrong/get-translated-pdf#examples">查看其余样稿</a></noscript>
+    </section>
+    <section id="install" class="wrap">
+      <div class="steps">
+        <h2>安装与使用</h2>
+        <p>解压下载的 ZIP，把整个 <code>get-translated-pdf</code> 文件夹放入 <code>~/.codex/skills/</code>。如果设置了 <code>CODEX_HOME</code>，请放入该目录下的 <code>skills/</code>。</p>
+        <p>使用 Python 3.9 或以上版本，在运行技能的环境中安装依赖。</p>
+        <div class="line">
+          <code>python3 -m pip install 'PyMuPDF&gt;=1.24.2' 'reportlab&gt;=4'</code>
+          <button class="copy" aria-label="复制安装命令"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">复制</span></button>
+        </div>
+        <p>在 Codex 新会话中附上论文，发送这条指令。</p>
+        <div class="line">
+          <code>$get-translated-pdf 翻译这篇论文，保留原版式和英文参考文献。</code>
+          <button class="copy" aria-label="复制调用指令"><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">复制</span></button>
+        </div>
+        <p class="note">macOS 会尝试使用系统中文字体。其他系统请先<a href="https://github.com/heywanrong/get-translated-pdf#fonts">配置中文字体</a>。扫描件、复杂表格和图片中的文字需要额外核对。</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="https://github.com/heywanrong"><img src="assets/logo.svg" width="26" height="26" alt="">@heywanrong</a>
+    <span>示例使用模拟数据和虚构引文</span>
+  </footer>
+</body>
+</html>

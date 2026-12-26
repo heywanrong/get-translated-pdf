@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <title>get-translated-pdf</title>
+  <path fill="#122F39" d="M3 20Q3 14 10 15C31 15 47 20 61 28V114C45 105 28 101 9 101Q3 101 3 95Z"/>
+  <path fill="#007E73" d="M67 28Q85 17 105 15L125 35V95Q125 101 119 101C99 101 82 105 67 114Z"/>
+  <path fill="#F57845" d="M105 15L125 35H111Q105 35 105 29Z"/>
+  <path fill="#FFF" fill-rule="evenodd" d="M12.5 80L27 40H38L52.5 80H43L40 71H24.5L21.5 80ZM27 63.5H37.5L32.25 47.7Z"/>
+  <g stroke="#FFF" stroke-width="6.4" stroke-linecap="square">
+    <path d="M96 43L98 48M78 53H114M107.5 55Q103 70 80 80M85 55Q90 71 113 80"/>
+  </g>
+</svg>

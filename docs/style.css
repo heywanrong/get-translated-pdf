@@ -155,3 +155,10 @@ select { max-width: 100%; border-radius: 7px; background: white; color: var(--ja
 @media (scripting: none) { .gallery { display: none } }
 html[lang=en] h1 span svg { bottom: -.175em }
 html[lang=ja] h1 span svg { width: 97% }
+
+footer .license { color: var(--jade); font-weight: 600 }
+footer .license:hover { text-decoration: underline; text-underline-offset: 3px }
+@media (max-width: 880px) {
+  footer { flex-wrap: wrap; gap: 12px }
+  footer span { width: 100%; text-align: center }
+}

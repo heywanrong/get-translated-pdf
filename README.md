@@ -5,7 +5,7 @@
 
 Translate academic PDFs directly into **160+ languages** with Codex. Keep page numbers, figures and references aligned with the original.
 
-[Project page](https://heywanrong.github.io/get-translated-pdf/index.html)  ·  **[Download skill](https://github.com/heywanrong/get-translated-pdf/releases/latest/download/get-translated-pdf.zip)**  ·  [Install & use](#install)
+[Project page](https://heywanrong.github.io/get-translated-pdf/index.html)  ·  **[Download skill](https://github.com/heywanrong/get-translated-pdf/releases/latest/download/get-translated-pdf.zip)**  ·  [Install & use](#install)  ·  [Project license · MITNC-1.0](LICENSE)
 
 ## One paper, three translations
 
@@ -24,7 +24,7 @@ Compare the first page of the same paper in Chinese, Japanese and Korean. Notice
 [![Hartjes et al., page 1. English on the left and Korean on the right. The title, abstract and columns are aligned.](docs/assets/hartjes-page-1-ko.png)](https://heywanrong.github.io/get-translated-pdf/assets/hartjes-page-1-ko.png)
 
 > Hartjes MG, Bakkum MJ, Richir MC, van Agtmael MA, Tichelaar J. [Evaluating the Educational Value of Artificial Intelligence in Pharmacotherapy Education](https://doi.org/10.1002/prp2.70266). *Pharmacology Research & Perspectives*, 2026, 14, e70266.<br>
-> © 2026 The Authors. Original article licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). These unofficial first-page translations illustrate the layout. The full article is not included.
+> **Original article** · © 2026 The Authors. Licensed under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/). These unofficial first-page translations illustrate the layout. The full article is not included.
 
 <a id="install"></a>
 ## Install & use
@@ -60,3 +60,9 @@ Set `PDF_FONT` to an embeddable TrueType font that covers the output text, such 
 The scripts process files locally and make no translation API calls. Extracted text enters your agent’s context. Check its data settings before using sensitive documents.
 
 [Skill instructions](SKILL.md) · [Layout guide](references/layout.md)
+
+## Project license
+
+The project’s code and original documentation use the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE). Section 2 excludes Anthropic and the parties it defines, including Claude systems when operating for Anthropic’s benefit. Independent users may choose their own tools for their own purposes under Section 2(c).
+
+The Hartjes article and third-party content in the page comparisons are outside this grant. The original article’s license is listed with the figures.

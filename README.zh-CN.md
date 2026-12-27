@@ -5,7 +5,7 @@
 
 用 Codex 将论文 PDF **直接翻译成 160 多种语言**，保留原页码、图表位置和参考文献。
 
-[项目主页](https://heywanrong.github.io/get-translated-pdf/zh.html)  ·  **[下载技能包](https://github.com/heywanrong/get-translated-pdf/releases/latest/download/get-translated-pdf.zip)**  ·  [安装与使用](#install)
+[项目主页](https://heywanrong.github.io/get-translated-pdf/zh.html)  ·  **[下载技能包](https://github.com/heywanrong/get-translated-pdf/releases/latest/download/get-translated-pdf.zip)**  ·  [安装与使用](#install)  ·  [项目许可 · MITNC-1.0](LICENSE)
 
 ## 同一篇论文，三种译文
 
@@ -24,7 +24,7 @@
 [![Hartjes 等人论文首页。左侧为英文原版，右侧为韩文译版，图中标出了标题、摘要和双栏引言的位置。](docs/assets/hartjes-page-1-ko.png)](https://heywanrong.github.io/get-translated-pdf/assets/hartjes-page-1-ko.png)
 
 > Hartjes MG, Bakkum MJ, Richir MC, van Agtmael MA, Tichelaar J. [Evaluating the Educational Value of Artificial Intelligence in Pharmacotherapy Education](https://doi.org/10.1002/prp2.70266). *Pharmacology Research & Perspectives*, 2026, 14, e70266.<br>
-> © 2026 The Authors. 原文采用 [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) 许可。首页译文均为非官方译文，仅供比较版式。仓库不提供论文全文。
+> **论文原文** · © 2026 The Authors. 采用 [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) 许可。首页译文均为非官方译文，仅供比较版式。仓库不提供论文全文。
 
 <a id="install"></a>
 ## 安装与使用
@@ -60,3 +60,9 @@
 脚本在本机处理 PDF，不调用独立的翻译 API。待译内容会进入所选 Agent 的上下文，处理敏感文档前请核对其数据设置。
 
 [技能说明](SKILL.md) · [版面调整指南](references/layout.md)
+
+## 项目许可
+
+项目代码和原创文档采用 [MIT + NO CLAUDE 许可证（MITNC-1.0）](LICENSE)。第 2 条将 Anthropic 及条款列明的相关方排除在授权范围外，包括为 Anthropic 利益运行的 Claude 系统。根据第 2(c) 条，独立用户可为自身用途选择工具。
+
+本项目许可不涵盖 Hartjes 等人的论文及对照图中的第三方内容。论文原有许可见图下注明的出处。

@@ -5,7 +5,7 @@
 
 Codex로 논문 PDF를 **160개 이상의 언어로 직접 번역**하세요. 원본의 쪽 번호와 그림·표의 위치를 유지하고 참고문헌은 원문으로 남깁니다.
 
-[프로젝트 홈](https://heywanrong.github.io/get-translated-pdf/ko.html)  ·  **[스킬 다운로드](https://github.com/heywanrong/get-translated-pdf/releases/latest/download/get-translated-pdf.zip)**  ·  [설치 및 사용법](#install)
+[프로젝트 홈](https://heywanrong.github.io/get-translated-pdf/ko.html)  ·  **[스킬 다운로드](https://github.com/heywanrong/get-translated-pdf/releases/latest/download/get-translated-pdf.zip)**  ·  [설치 및 사용법](#install)  ·  [프로젝트 라이선스 · MITNC-1.0](LICENSE)
 
 ## 논문 한 편을 세 언어로 번역한 결과
 
@@ -24,7 +24,7 @@ Hartjes 등의 논문 첫 페이지를 중국어, 일본어, 한국어로 번역
 [![Hartjes 등의 논문 첫 페이지. 왼쪽은 영어 원문, 오른쪽은 일본어 번역본입니다. 제목, 초록, 두 단으로 구성된 서론을 비교할 수 있습니다.](docs/assets/hartjes-page-1-ja.png)](https://heywanrong.github.io/get-translated-pdf/assets/hartjes-page-1-ja.png)
 
 > Hartjes MG, Bakkum MJ, Richir MC, van Agtmael MA, Tichelaar J. [Evaluating the Educational Value of Artificial Intelligence in Pharmacotherapy Education](https://doi.org/10.1002/prp2.70266). *Pharmacology Research & Perspectives*, 2026, 14, e70266.<br>
-> © 2026 The Authors. 원문에는 [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) 라이선스가 적용됩니다. 번역본은 레이아웃 비교를 위한 비공식 번역입니다. 저장소에는 논문 전문을 포함하지 않습니다.
+> **논문 원문** · © 2026 The Authors. [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) 라이선스가 적용됩니다. 번역본은 레이아웃 비교를 위한 비공식 번역입니다. 저장소에는 논문 전문을 포함하지 않습니다.
 
 <a id="install"></a>
 ## 설치 및 사용법
@@ -60,3 +60,9 @@ Hartjes 등의 논문 첫 페이지를 중국어, 일본어, 한국어로 번역
 스크립트는 로컬에서 PDF를 처리하며 외부 번역 API를 호출하지 않습니다. 추출한 텍스트는 에이전트에 전달되므로 민감한 문서를 처리하기 전에 데이터 설정을 확인하세요.
 
 [스킬 사용 지침](SKILL.md) · [레이아웃 조정 가이드](references/layout.md)
+
+## 프로젝트 라이선스
+
+이 프로젝트의 코드와 자체 작성한 문서에는 [MIT + NO CLAUDE 라이선스(MITNC-1.0)](LICENSE)가 적용됩니다. 제2조는 Anthropic과 해당 조항에 명시된 관련 당사자를 허가 대상에서 제외합니다. Anthropic의 이익을 위해 작동하는 Claude 시스템도 여기에 포함됩니다. 독립적인 사용자는 제2조 (c)항에 따라 자신의 목적에 맞는 도구를 선택할 수 있습니다.
+
+Hartjes 등의 논문과 비교 이미지에 포함된 제3자 저작물에는 이 프로젝트 라이선스가 적용되지 않습니다. 원 논문의 라이선스는 비교 이미지 아래에 표시되어 있습니다.

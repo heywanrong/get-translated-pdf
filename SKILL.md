@@ -1,5 +1,6 @@
 ---
 name: get-translated-pdf
+license: "LicenseRef-MITNC-1.0"
 description: "Translate academic PDFs directly into 160+ target languages with an agent. Use for searchable, layout-preserving translations, batches, multilingual outputs and resumed work. Keep references, figures and pagination by default. 论文 PDF 保留版式翻译，支持指定目标语言。論文 PDF の翻訳。논문 PDF 번역. Skip summaries, standalone passages and literature searches."
 ---
 
